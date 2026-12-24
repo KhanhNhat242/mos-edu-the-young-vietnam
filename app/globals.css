@@ -1,0 +1,456 @@
+@layer theme, base, antd, components, utilities;
+
+@import "tailwindcss";
+
+/* Màu khai báo MỘT nơi, dùng chung cho Tailwind và Ant Design (xem components/layout/providers.tsx). */
+:root {
+  --brand-deep: #061a4a;
+  --brand: #0a3d8f;
+  --brand-bright: #2563eb;
+  --brand-sky: #3b82f6;
+  --brand-mist: #dbe9ff;
+  --ice: #f4f8fd;
+  --ink: #0f1f3d;
+  --muted: #4d5d7a;
+  --line: #dde6f3;
+  --footer: #0b1220;
+  --ok: #15803d;
+  --ok-soft: #e8f8ee;
+  --warn: #b45309;
+  --warn-soft: #fff5e2;
+  --bad: #c93636;
+  --bad-soft: #fdeeee;
+  --panel: linear-gradient(180deg, #061a4a 0%, #0a3d8f 46%, #2563eb 100%);
+}
+
+@theme inline {
+  --color-deep: var(--brand-deep);
+  --color-brand: var(--brand);
+  --color-bright: var(--brand-bright);
+  --color-sky: var(--brand-sky);
+  --color-mist: var(--brand-mist);
+  --color-ice: var(--ice);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-footer: var(--footer);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --font-sans: var(--font-be-vietnam);
+  --shadow-soft: 0 0.75rem 2rem -1rem rgb(10 61 143 / 0.22);
+  --shadow-float: 0 1.5rem 3rem -1.5rem rgb(6 26 74 / 0.45);
+}
+
+/* Từ 1536px trở lên cả trang phóng theo bề ngang, nên màn hình lớn không bị thừa khoảng trống hai bên. */
+@media (min-width: 1536px) {
+  html {
+    font-size: clamp(16px, 1.0417vw, 40px);
+  }
+}
+
+@layer base {
+  body {
+    background: #ffffff;
+    color: var(--ink);
+    font-family: var(--font-be-vietnam), system-ui, sans-serif;
+    line-height: 1.6;
+  }
+
+  *,
+  ::before,
+  ::after {
+    border-color: var(--line);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--brand-sky);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--brand-bright);
+    color: #ffffff;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  /* Menu nổi cao khoảng 5rem, chừa chỗ khi nhảy tới một mục. */
+  html {
+    scroll-padding-top: 6.5rem;
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .shell {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .shell {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* Chừa chỗ cho menu nổi ở các trang không có hero. */
+  .page-top {
+    padding-top: 6.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .page-top {
+      padding-top: 8.5rem;
+    }
+  }
+
+  .panel {
+    background: var(--panel);
+    color: #ffffff;
+    border-radius: 1.75rem;
+  }
+
+  @media (min-width: 1024px) {
+    .panel {
+      border-radius: 2.5rem;
+    }
+  }
+
+  .title {
+    font-size: clamp(1.75rem, 1.2rem + 2.1vw, 2.75rem);
+    color: var(--ink);
+  }
+
+  @media (min-width: 1536px) {
+    .title {
+      font-size: 2.875rem;
+    }
+  }
+
+  .title em {
+    font-style: normal;
+    color: var(--brand-bright);
+  }
+}
+
+/* Chặn tràn ngang, dùng clip thay vì hidden để không làm hỏng position: sticky */
+html,
+body {
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Dải tự chạy: dừng khi rê chuột hoặc có phần tử bên trong được focus */
+@keyframes run-right {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes run-up {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.run-right {
+  animation: run-right var(--run-time, 60s) linear infinite;
+}
+
+.run-up {
+  animation: run-up var(--run-time, 40s) linear infinite;
+}
+
+.run-down {
+  animation: run-up var(--run-time, 40s) linear infinite reverse;
+}
+
+.run-zone:hover :is(.run-right, .run-up, .run-down),
+.run-zone:focus-within :is(.run-right, .run-up, .run-down) {
+  animation-play-state: paused;
+}
+
+/* Lật trang: thẻ sau lật từ dưới lên, đè lên thẻ trước đang thu nhỏ lại */
+.stack {
+  timeline-scope: --stack-1, --stack-2;
+}
+
+@media (min-height: 640px) and (min-width: 1024px), (min-height: 780px) {
+  .stack-item {
+    position: sticky;
+    top: calc(5.75rem + var(--i) * 0.75rem);
+  }
+}
+
+.stack-item:nth-child(2) {
+  view-timeline: --stack-1 block;
+}
+
+.stack-item:nth-child(3) {
+  view-timeline: --stack-2 block;
+}
+
+@keyframes page-flip {
+  from {
+    transform: perspective(160rem) rotateX(-18deg);
+  }
+
+  to {
+    transform: perspective(160rem) rotateX(0deg);
+  }
+}
+
+@keyframes page-back {
+  to {
+    transform: scale(0.94);
+    filter: brightness(0.82);
+  }
+}
+
+@media (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .stack-item:nth-child(n + 2) > .stack-flip {
+      transform-origin: bottom center;
+      animation: page-flip linear both;
+      animation-range: entry 0% entry 85%;
+    }
+
+    .stack-item:nth-child(2) > .stack-flip {
+      animation-timeline: --stack-1;
+    }
+
+    .stack-item:nth-child(3) > .stack-flip {
+      animation-timeline: --stack-2;
+    }
+
+    .stack-item:nth-child(-n + 2) .stack-card {
+      transform-origin: top center;
+      animation: page-back linear both;
+      animation-range: entry 45% cover 55%;
+    }
+
+    .stack-item:nth-child(1) .stack-card {
+      animation-timeline: --stack-1;
+    }
+
+    .stack-item:nth-child(2) .stack-card {
+      animation-timeline: --stack-2;
+    }
+  }
+}
+
+@keyframes slide-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .run-right,
+  .run-up,
+  .run-down {
+    animation: none;
+  }
+}
+
+/* animation */
+[data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 1s ease,
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Lúc ẩn đi thì chạy nhanh, tránh cảm giác nặng nề khi cuộn ngược */
+[data-reveal]:not(.is-revealed) {
+  transition-duration: 0.35s;
+}
+
+[data-reveal='left'] {
+  transform: translateX(-56px);
+}
+
+[data-reveal='right'] {
+  transform: translateX(56px);
+}
+
+[data-reveal='up'] {
+  transform: translateY(40px);
+}
+
+[data-reveal='flip'] {
+  transform: perspective(900px) rotateX(-32deg) translateY(28px);
+  transform-origin: top center;
+}
+
+[data-reveal='grow-x'] {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+[data-reveal='grow-c'] {
+  transform: scaleX(0);
+  transform-origin: center;
+}
+
+/* Mờ nét + nhích nhẹ lên: dịu hơn blur đứng yên */
+[data-reveal='blur'] {
+  transform: translateY(18px);
+  filter: blur(8px);
+  transition:
+    opacity 1s ease,
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1s ease;
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Ảnh trong card: phóng to rồi "lắng" về đúng cỡ khi card hiện */
+[data-reveal] .reveal-zoom {
+  transform: scale(1.18);
+  transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].is-revealed .reveal-zoom {
+  transform: scale(1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Hoạ tiết SVG trang trí nhẹ nhàng bồng bềnh */
+@keyframes deco-float {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+.deco-float {
+  animation: deco-float 9s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Ảnh lớn trong popup bộ sưu tập hiện dần khi chuyển ảnh */
+@keyframes lightbox-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lightbox-fade {
+  animation: lightbox-fade 0.3s ease-out;
+}
+
+@media (scripting: none) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+
+  [data-reveal] .reveal-zoom {
+    transform: none;
+    transition: none;
+  }
+
+  .deco-float,
+  .lightbox-fade {
+    animation: none;
+  }
+}
+
+/* Bảng lịch thi: đầu bảng xanh đậm như mẫu M12 */
+@layer components {
+  /* antd nuốt khoảng cách dưới trường khi có lỗi, trả lại một phần để nhãn sau không dính vào. */
+  .ant-form-item .ant-form-item-explain-error {
+    padding-bottom: 0.75rem;
+  }
+
+  .exam-table .ant-table-thead > tr > th {
+    background: var(--brand);
+    color: #ffffff;
+  }
+
+  .exam-table .ant-table-container {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+  }
+
+  /* Điện thoại xem lịch dạng thẻ, bảng chỉ giữ lại phần phân trang. */
+  @media (max-width: 767px) {
+    .exam-table-wide .ant-table {
+      display: none;
+    }
+  }
+}
