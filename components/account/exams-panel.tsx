@@ -90,7 +90,7 @@ function TransferDialog({ exams, now, onDone, onClose }: { exams: BookedExam[]; 
             }}
             onRemove={(file) => { setFileError(""); setFiles((list) => list.filter((item) => item.uid !== file.uid)); }}
           >
-            <button type="button" disabled={!reason} className="flex min-h-14 items-center gap-2.5 rounded-xl border-2 border-dashed border-[#b7c6dd] px-5 font-semibold text-bright hover:bg-ice disabled:cursor-not-allowed disabled:text-muted"><Icon name="upload" /> Chọn tệp</button>
+            <button type="button" disabled={!reason} className="flex min-h-14 items-center gap-2.5 rounded-xl border-2 border-dashed border-field px-5 font-semibold text-bright hover:bg-ice disabled:cursor-not-allowed disabled:text-muted"><Icon name="upload" /> Chọn tệp</button>
           </Upload>
           <p className="mt-2 text-sm text-muted">Tối đa {BIZ.evidenceMaxFiles} tệp, mỗi tệp không quá {BIZ.evidenceMaxMb}&nbsp;MB.</p>
           {fileError && <p role="alert" className="mt-1 text-[0.9375rem] text-bad">{fileError}</p>}

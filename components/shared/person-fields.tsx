@@ -74,14 +74,14 @@ export function InvoiceFields() {
   const wants = Form.useWatch("wantsInvoice");
   const type = Form.useWatch("invoiceType") ?? "company";
   return (
-    <div className="rounded-2xl bg-ice px-4 py-3 sm:px-5">
+    <div className="rounded-2xl border border-line bg-ice px-4 py-3 sm:px-5">
       <Form.Item name="wantsInvoice" valuePropName="checked" noStyle><Checkbox className="font-semibold">Yêu cầu xuất hóa đơn</Checkbox></Form.Item>
       {wants && (
-        <div className="mt-4 border-t border-line pt-5">
+        <div className="pop-in mt-4 border-t border-line pt-5">
           <Form.Item name="invoiceType" initialValue="company">
             <Radio.Group aria-label="Đối tượng xuất hóa đơn" options={[{ value: "company", label: "Doanh nghiệp" }, { value: "person", label: "Cá nhân" }]} />
           </Form.Item>
-          <div className="grid gap-x-5 sm:grid-cols-2">
+          <div key={type} className="pop-in grid gap-x-5 sm:grid-cols-2">
             {type === "company" ? (
               <>
                 <Form.Item name="invoiceCompany" label="Tên đơn vị" rules={required("Vui lòng nhập tên đơn vị")}><Input autoComplete="organization" /></Form.Item>

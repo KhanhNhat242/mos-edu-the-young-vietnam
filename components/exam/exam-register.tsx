@@ -117,13 +117,13 @@ export function ExamRegister() {
               const session = findSession(slot.sessionId);
               const site = session ? getSite(session.siteId) : null;
               return (
-                <section key={slot.key} aria-label={`Môn thi ${index + 1}`} className={`rounded-2xl border-2 p-4 transition-colors sm:p-5 ${slot.booked ? "border-bright bg-[#edf4ff]" : "border-line"}`}>
+                <section key={slot.key} aria-label={`Môn thi ${index + 1}`} className={`rounded-xl border-2 p-4 transition-colors duration-200 sm:p-5 ${slot.booked ? "border-bright bg-picked" : "border-line"}`}>
                   <div className="mb-4 flex min-h-9 items-center justify-between gap-3">
                     <h3 className="text-lg">Môn thi {index + 1}</h3>
                     <div className="flex items-center gap-2">
                       {slot.booked && <Tag tone="green">Đã đăng ký</Tag>}
                       {slots.length > 1 && (
-                        <button type="button" aria-label={`Xóa môn thi ${index + 1}`} onClick={() => setSlots((list) => list.filter((item) => item.key !== slot.key))} className="grid size-10 place-items-center rounded-full text-muted hover:bg-bad-soft hover:text-bad"><Icon name="trash" /></button>
+                        <button type="button" aria-label={`Xóa môn thi ${index + 1}`} onClick={() => setSlots((list) => list.filter((item) => item.key !== slot.key))} className="grid size-10 place-items-center rounded-full text-muted hover:bg-bad-soft hover:text-bad-ink"><Icon name="trash" /></button>
                       )}
                     </div>
                   </div>
@@ -135,7 +135,7 @@ export function ExamRegister() {
                   <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div className="min-w-0 text-[0.9375rem]">
                       <p className="text-muted">Địa điểm thi</p>
-                      {site ? <><p className="font-medium">{nw(site.name)}</p><MapLink url={site.mapUrl} /></> : <p>{nw("Tự hiện sau khi bạn chọn khu vực, ngày và giờ")}</p>}
+                      {site ? <div key={site.id} className="pop-in"><p className="font-medium">{nw(site.name)}</p><MapLink url={site.mapUrl} /></div> : <p>{nw("Tự hiện sau khi bạn chọn khu vực, ngày và giờ")}</p>}
                     </div>
                     {!slot.booked && <Button variant="soft" onClick={() => book(slot)}>Đăng ký ca thi</Button>}
                   </div>
@@ -144,7 +144,7 @@ export function ExamRegister() {
               );
             })}
           </div>
-          <button type="button" onClick={() => setSlots((list) => [...list, { key: Math.max(0, ...list.map((slot) => slot.key)) + 1, booked: false }])} className="mt-4 flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#b7c6dd] font-semibold text-bright transition-colors hover:border-bright hover:bg-ice">
+          <button type="button" onClick={() => setSlots((list) => [...list, { key: Math.max(0, ...list.map((slot) => slot.key)) + 1, booked: false }])} className="mt-4 flex min-h-14 w-full items-center justify-center gap-2 rounded-xl border border-dashed border-field font-semibold text-bright transition-colors hover:border-bright hover:bg-ice">
             <Icon name="plus" /> Đăng ký thêm môn thi
           </button>
           {error && <div className="mt-4"><Note tone="bad" live>{error}</Note></div>}
@@ -156,7 +156,7 @@ export function ExamRegister() {
           <InvoiceFields />
         </Card>
       </div>
-      <div className="min-w-0 lg:sticky lg:top-24 lg:max-h-[calc(100svh-7rem)] lg:overflow-y-auto lg:rounded-[1.500rem]">
+      <div className="min-w-0 lg:sticky lg:top-24 lg:max-h-[calc(100svh-7rem)] lg:overflow-y-auto lg:rounded-2xl">
         <OrderPanel
           title="3. Ca thi đăng ký"
           contact={personSummary(FIELDS, store.profile, values)}
@@ -171,7 +171,7 @@ export function ExamRegister() {
           totalLabel="Còn lại"
         >
           {justSignedIn && <Note tone="ok" live>Đã đăng nhập và cập nhật ưu đãi. Bạn kiểm tra lại đơn rồi thanh toán nhé.</Note>}
-          <Button type="submit" className="w-full">Thanh toán <Icon name="arrow" /></Button>
+          <Button type="submit" className="w-full">Thanh toán</Button>
         </OrderPanel>
       </div>
       <ExamDialog exam={detail.value} onClose={detail.close} />

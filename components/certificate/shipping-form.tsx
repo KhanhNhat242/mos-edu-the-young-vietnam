@@ -9,7 +9,6 @@ import { InvoiceFields } from "@/components/shared/person-fields";
 import { BulletList, Card, Note, PageTitle } from "@/components/ui/bits";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogBody } from "@/components/ui/dialog";
-import { Icon } from "@/components/ui/icon";
 import { useDialog } from "@/components/ui/use-dialog";
 import { BIZ } from "@/lib/business";
 import { getCourse, provinces, sampleWards, shippingNote } from "@/lib/catalog";
@@ -118,7 +117,7 @@ function FormInner({ mode }: { mode: "free" | "paid" }) {
         ) : (
           <div className="min-w-0 lg:sticky lg:top-24">
             <OrderPanel title="Chứng chỉ đăng ký chuyển phát" contactTitle="Thông tin người nhận" contact={receiver(values)} linesTitle="Chứng chỉ chuyển phát" lines={chosen.map((item) => ({ key: item.id, title: certificateLabel(item), amount: 0 }))} emptyText="Chưa chọn chứng chỉ nào." policies={[{ title: "Lưu ý chuyển phát có phí", items: shippingNote }]} total={fee}>
-              <div className="grid gap-3"><Button type="submit">Thanh toán <Icon name="arrow" /></Button><Button variant="soft" onClick={back}>Quay lại</Button></div>
+              <div className="grid gap-3"><Button type="submit">Thanh toán</Button><Button variant="soft" onClick={back}>Quay lại</Button></div>
             </OrderPanel>
           </div>
         )}

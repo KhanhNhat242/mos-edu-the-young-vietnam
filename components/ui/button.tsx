@@ -2,15 +2,15 @@ import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 const BASE =
-  "inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 text-base font-semibold transition duration-200 active:translate-y-px";
+  "inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-6 text-base font-semibold transition-colors duration-200";
 
 const VARIANTS = {
-  primary: "bg-bright text-white shadow-soft hover:bg-brand",
+  primary: "bg-bright text-white hover:bg-brand",
   dark: "bg-ink text-white hover:bg-brand",
   light: "bg-white text-bright hover:bg-mist hover:text-brand",
-  outline: "border-2 border-bright/35 bg-white text-ink hover:border-bright hover:text-bright",
-  soft: "bg-mist/70 text-brand hover:bg-mist",
-  danger: "bg-bad-soft text-bad hover:bg-bad hover:text-white",
+  outline: "border border-field bg-white text-ink hover:bg-mist/60 hover:text-brand",
+  soft: "bg-mist text-brand hover:bg-brand hover:text-white",
+  danger: "bg-bad-soft text-bad-ink hover:bg-bad hover:text-white",
 };
 
 export type ButtonVariant = keyof typeof VARIANTS;
@@ -29,7 +29,7 @@ export function Button({ variant = "primary", className = "", children, type = "
     <button
       type={type}
       {...rest}
-      className={`${BASE} ${VARIANTS[variant]} disabled:cursor-not-allowed disabled:bg-line disabled:text-muted disabled:shadow-none aria-disabled:cursor-not-allowed aria-disabled:bg-line aria-disabled:text-muted ${className}`}
+      className={`${BASE} ${VARIANTS[variant]} disabled:cursor-not-allowed disabled:bg-line disabled:text-muted aria-disabled:cursor-not-allowed aria-disabled:bg-line aria-disabled:text-muted ${className}`}
     >
       {children}
     </button>

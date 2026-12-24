@@ -7,12 +7,12 @@ const NOTE = {
   info: { box: "bg-mist/55 text-brand", icon: "info" },
   warn: { box: "bg-warn-soft text-warn", icon: "warn" },
   ok: { box: "bg-ok-soft text-ok", icon: "check" },
-  bad: { box: "bg-bad-soft text-bad", icon: "warn" },
+  bad: { box: "bg-bad-soft text-bad-ink", icon: "warn" },
 } as const;
 
 export function Note({ tone = "info", title, children, live }: { tone?: keyof typeof NOTE; title?: string; children: ReactNode; live?: boolean }) {
   return (
-    <div role={live ? "alert" : undefined} className={`flex gap-3 rounded-xl px-4 py-3.5 text-[0.9375rem] leading-relaxed ${NOTE[tone].box}`}>
+    <div role={live ? "alert" : undefined} className={`flex gap-3 rounded-lg px-4 py-3.5 text-[0.9375rem] leading-relaxed ${NOTE[tone].box}`}>
       <Icon name={NOTE[tone].icon} className="mt-0.5 size-5" />
       <div className="min-w-0">
         {title && <p className="font-semibold">{title}</p>}
@@ -23,24 +23,25 @@ export function Note({ tone = "info", title, children, live }: { tone?: keyof ty
 }
 
 const TAG = {
-  blue: "bg-mist text-brand",
-  green: "bg-ok-soft text-ok",
-  amber: "bg-warn-soft text-warn",
-  red: "bg-bad-soft text-bad",
-  gray: "bg-[#eaeff7] text-muted",
-};
+  blue: { box: "bg-mist text-brand", icon: "calendar" },
+  green: { box: "bg-ok-soft text-ok", icon: "check" },
+  amber: { box: "bg-warn-soft text-warn", icon: "clock" },
+  red: { box: "bg-bad-soft text-bad-ink", icon: "close" },
+  gray: { box: "bg-neutral-soft text-muted", icon: "minus" },
+} as const;
 
-export function Tag({ tone = "blue", children }: { tone?: keyof typeof TAG; children: ReactNode }) {
-  return <span className={`inline-flex items-center whitespace-nowrap rounded-full px-3 py-1 text-sm font-semibold ${TAG[tone]}`}>{children}</span>;
+/** Nhãn trạng thái: luôn có chữ và biểu tượng, không chỉ dựa vào màu. */
+export function Tag({ tone = "blue", icon = TAG[tone].icon, children }: { tone?: keyof typeof TAG; icon?: IconName; children: ReactNode }) {
+  return <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-1 text-sm font-semibold ${TAG[tone].box}`}><Icon name={icon} className="size-3.5" />{children}</span>;
 }
 
 export function Card({ className = "", children }: { className?: string; children: ReactNode }) {
-  return <div className={`rounded-[1.25rem] border border-line bg-white p-5 sm:p-7 ${className}`}>{children}</div>;
+  return <div className={`card p-5 sm:p-7 ${className}`}>{children}</div>;
 }
 
 export function EmptyState({ text, children }: { text: string; children?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center gap-5 rounded-[1.25rem] bg-ice px-6 py-12 text-center">
+    <div className="flex flex-col items-center gap-5 rounded-xl bg-ice px-6 py-12 text-center">
       <Buddy waving={false} className="h-32" />
       <p className="text-lg font-semibold">{nw(text)}</p>
       {children}

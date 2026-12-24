@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { nw } from "@/lib/format";
-import { Reveal } from "./reveal";
 
 /** Khoảng đệm dọc theo định mức thiết kế (mobile / desktop). */
 const PADDING = {
@@ -10,10 +9,10 @@ const PADDING = {
   xl: "py-16 lg:py-[6.5rem]",
 };
 
-/** Nền chuyển màu mềm ở hai mép để các section nối liền nhau. */
+/** Hai nền phẳng xen kẽ, chênh nhau rất nhẹ nên các khối vẫn nối liền. */
 const TONES = {
   white: "bg-white",
-  ice: "bg-[linear-gradient(180deg,#fff_0,var(--ice)_7rem,var(--ice)_calc(100%-7rem),#fff_100%)]",
+  ice: "bg-ice",
 };
 
 export function Section({ id, pad = "lg", tone = "white", className = "", label, children }: { id?: string; pad?: keyof typeof PADDING; tone?: keyof typeof TONES; className?: string; label?: string; children: ReactNode }) {
@@ -26,11 +25,11 @@ export function Section({ id, pad = "lg", tone = "white", className = "", label,
 
 export function SectionHeading({ title, accent, text, className = "" }: { title: string; accent?: string; text?: string; className?: string }) {
   return (
-    <Reveal className={`mx-auto mb-8 max-w-[56rem] text-center lg:mb-12 ${className}`}>
+    <div className={`mx-auto mb-8 max-w-[56rem] text-center lg:mb-12 ${className}`}>
       <h2 className="title">
-        {accent ? <>{title} <em>{nw(accent)}</em></> : nw(title)}
+        {title}{accent && <> {nw(accent)}</>}
       </h2>
       {text && <p className="mx-auto mt-3 max-w-[44rem] text-base text-muted lg:text-lg">{nw(text)}</p>}
-    </Reveal>
+    </div>
   );
 }

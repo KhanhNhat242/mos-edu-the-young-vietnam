@@ -28,14 +28,14 @@ export function ProfilePanel() {
       <AccountHeading title="Hồ sơ" />
       <Card>
         <div className="mb-7 flex items-center gap-4">
-          <span className="grid size-20 place-items-center rounded-full bg-mist text-bright"><Icon name="user" className="size-10" /></span>
+          <span aria-hidden="true" className="grid size-20 shrink-0 place-items-center rounded-xl bg-brand text-3xl font-bold text-white">{profile.fullName.trim().split(/\s+/).at(-1)?.[0]}</span>
           <div className="min-w-0"><p className="text-xl font-bold">{profile.fullName}</p><p className="break-words text-muted">{profile.email}</p></div>
         </div>
         <dl className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
           {PROFILE_FIELDS.map((name) => (
             <div key={name}>
               <dt className="mb-1.5 text-[0.9375rem] text-muted">{PERSON_LABELS[name]}</dt>
-              <dd className="flex min-h-12 items-center rounded-xl border border-line bg-ice px-4 font-medium"><span className="min-w-0 break-words">{profile[name] || "Chưa có"}</span></dd>
+              <dd className="flex min-h-12 items-center rounded-md border border-line bg-ice px-4 font-medium"><span className="min-w-0 break-words">{profile[name] || "Chưa có"}</span></dd>
             </div>
           ))}
         </dl>

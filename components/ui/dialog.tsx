@@ -23,10 +23,10 @@ export function Dialog({ open, onClose, title, eyebrow, width = "38rem", footer,
       centered
       destroyOnHidden
       width={`min(${width}, calc(100vw - 2rem))`}
-      closeIcon={<span className="grid size-9 place-items-center rounded-full bg-white text-ink"><Icon name="close" className="size-4" /></span>}
+      closeIcon={<span className="grid size-9 place-items-center rounded-lg bg-white text-ink"><Icon name="close" className="size-4" /></span>}
       footer={footer ? <div className="border-t border-line px-5 py-4 text-left sm:px-7">{footer}</div> : null}
       title={
-        <div className="rounded-t-[1.25rem] bg-linear-to-r from-brand to-bright py-5 pl-5 pr-16 text-white sm:pl-7">
+        <div className="bg-brand py-5 pl-5 pr-16 text-white sm:pl-7">
           {eyebrow && <p className="text-sm font-normal text-mist">{eyebrow}</p>}
           <p className="text-xl font-bold leading-snug">{title}</p>
         </div>

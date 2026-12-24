@@ -24,7 +24,7 @@ export function RequireLogin({ children }: { children: ReactNode }) {
   // Vẫn render children (ẩn đi) để Next dựng sẵn được trang; lúc chưa đăng nhập kho demo không có dữ liệu cá nhân nào.
   return (
     <>
-      {!ready && <div role="status" className="min-h-[60svh] animate-pulse rounded-[1.500rem] bg-white" aria-label="Đang tải" />}
+      {!ready && <div role="status" className="min-h-[60svh] animate-pulse rounded-xl bg-white" aria-label="Đang tải" />}
       {ready && !profile && <EmptyState text="Bạn cần đăng nhập để xem nội dung này"><ButtonLink href="/dang-nhap">Đăng nhập</ButtonLink></EmptyState>}
       <div hidden={!profile}>{children}</div>
     </>
@@ -43,29 +43,29 @@ export function AccountShell({ children }: { children: ReactNode }) {
     if (list.current && active) list.current.scrollLeft = active.offsetLeft - (list.current.clientWidth - active.offsetWidth) / 2;
   }, [pathname]);
 
-  const item = "flex min-h-12 items-center gap-3 whitespace-nowrap rounded-xl px-4 font-semibold transition-colors";
+  const item = "flex min-h-12 items-center gap-3 whitespace-nowrap rounded-md px-4 font-semibold transition-colors";
 
   return (
     <RequireLogin>
       <div className="grid items-start gap-5 lg:grid-cols-[18rem_1fr] lg:gap-8">
-        <nav aria-label="Menu tài khoản" className="min-w-0 rounded-[1.250rem] border border-line bg-white p-2 lg:sticky lg:top-24 lg:p-3">
+        <nav aria-label="Menu tài khoản" className="swiss card min-w-0 p-2 lg:sticky lg:top-24 lg:p-3">
           <ul ref={list} className="relative flex gap-1 overflow-x-auto lg:grid">
             {MENU.map((entry) => {
               const active = pathname === entry.href;
               return (
                 <li key={entry.href}>
-                  <Link href={entry.href} aria-current={active ? "page" : undefined} className={`${item} ${active ? "bg-[#e6e9ef] text-ink" : "text-muted hover:bg-ice hover:text-ink"}`}>
+                  <Link href={entry.href} aria-current={active ? "page" : undefined} className={`${item} ${active ? "bg-brand text-white" : "text-muted hover:bg-ice hover:text-ink"}`}>
                     <Icon name={entry.icon} />{entry.label}
                   </Link>
                 </li>
               );
             })}
             <li className="lg:mt-2 lg:border-t lg:border-line lg:pt-2">
-              <button type="button" onClick={() => confirm.open(true)} className={`${item} w-full text-bad hover:bg-bad-soft`}><Icon name="logout" />Đăng xuất</button>
+              <button type="button" onClick={() => confirm.open(true)} className={`${item} w-full text-bad-ink hover:bg-bad-soft`}><Icon name="logout" />Đăng xuất</button>
             </li>
           </ul>
         </nav>
-        <div className="min-w-0">{children}</div>
+        <div className="swiss min-w-0">{children}</div>
       </div>
       <Dialog open={!!confirm.value} onClose={confirm.close} title="Đăng xuất" width="26rem">
         <div className="grid gap-6 px-5 py-6 sm:px-7">

@@ -73,10 +73,10 @@ export function ClassRegister() {
             {getCourses().map((course) => {
               const on = selected.includes(course.id);
               return (
-                <li key={course.id} className={`relative rounded-2xl border-2 transition-colors ${on ? "border-bright bg-[#edf4ff]" : "border-line bg-white hover:border-sky/60"}`}>
+                <li key={course.id} className={`relative rounded-xl border-2 transition-colors duration-200 ${on ? "border-bright bg-picked" : "border-line bg-white hover:border-sky"}`}>
                   <label className="flex cursor-pointer items-center gap-3.5 p-4 pb-1 sm:gap-4 sm:pb-4 sm:pr-44">
                     <input type="checkbox" checked={on} onChange={() => toggle(course.id)} className="peer sr-only" />
-                    <span aria-hidden="true" className={`grid size-7 shrink-0 place-items-center rounded-full border-2 peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sky ${on ? "border-bright bg-bright text-white" : "border-[#b7c6dd] text-transparent"}`}><Icon name="check" className="size-4" /></span>
+                    <span aria-hidden="true" className={`grid size-7 shrink-0 place-items-center rounded-full border-2 peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-bright ${on ? "border-bright bg-bright text-white" : "border-field text-transparent"}`}><Icon name="check" className={`size-4 ${on ? "pop-in" : ""}`} /></span>
                     <AppTile app={course.app} className="hidden size-12 shrink-0 sm:block" />
                     <span className="min-w-0 flex-1">
                       <span className="block whitespace-nowrap text-lg font-semibold">{course.name}</span>
@@ -103,7 +103,7 @@ export function ClassRegister() {
           <InvoiceFields />
         </Card>
       </div>
-      <div className="min-w-0 lg:sticky lg:top-24 lg:max-h-[calc(100svh-7rem)] lg:overflow-y-auto lg:rounded-[1.500rem]">
+      <div className="min-w-0 lg:sticky lg:top-24 lg:max-h-[calc(100svh-7rem)] lg:overflow-y-auto lg:rounded-2xl">
         <OrderPanel
           title="3. Lớp học đăng ký"
           contact={contact}
@@ -113,7 +113,7 @@ export function ClassRegister() {
           policies={[{ title: "Chính sách về phí cọc", items: depositPolicy }, { title: "Cảnh báo", items: bannedCaseWarning, tone: "warn" }]}
           total={depositTotal(courses.length)}
         >
-          <Button type="submit" className="w-full">Thanh toán <Icon name="arrow" /></Button>
+          <Button type="submit" className="w-full">Thanh toán</Button>
         </OrderPanel>
       </div>
       <ClassDialog courseId={detail.value} onClose={detail.close} />

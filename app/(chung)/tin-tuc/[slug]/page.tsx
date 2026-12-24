@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { NewsCover } from "@/components/ui/art";
 import { Icon } from "@/components/ui/icon";
+import { NewsCover } from "@/components/ui/scene";
 import { getNews, getNewsPost } from "@/lib/catalog";
 import { formatDate, nw } from "@/lib/format";
 
@@ -41,8 +41,8 @@ async function Post({ params }: Pick<PageProps<"/tin-tuc/[slug]">, "params">) {
       <article className="mx-auto max-w-[52rem]">
         <Link href="/tin-tuc" className="inline-flex min-h-11 items-center gap-2 font-semibold text-bright hover:underline"><Icon name="left" className="size-4" /> Tất cả tin tức</Link>
         <h1 className="mt-3 text-[clamp(1.900rem,4.200vw,3.250rem)]">{nw(post.title)}</h1>
-        <p className="mt-3 text-muted">{post.topic}, {formatDate(post.date)}</p>
-        <NewsCover cover={post.cover} className="mt-7 aspect-[16/9] rounded-[1.500rem] sm:aspect-[21/9]" />
+        <p className="mt-3 text-muted"><strong className="font-semibold text-ink">{post.topic}</strong>, <span className="tabular-nums">{formatDate(post.date)}</span></p>
+        <NewsCover cover={post.cover} className="mt-7 aspect-[16/9] rounded-xl sm:aspect-[21/9]" />
         <p className="mt-8 text-xl font-medium leading-relaxed">{nw(post.excerpt)}</p>
         {post.body.map((part) => (
           <section key={part.heading} className="mt-8">
@@ -57,7 +57,7 @@ async function Post({ params }: Pick<PageProps<"/tin-tuc/[slug]">, "params">) {
           {others.map((item) => (
             <li key={item.slug}>
               <Link href={`/tin-tuc/${item.slug}`} className="group flex items-center gap-4 md:block">
-                <NewsCover cover={item.cover} className="aspect-[4/3] w-28 shrink-0 rounded-2xl md:aspect-[16/9] md:w-full" />
+                <NewsCover cover={item.cover} className="aspect-[4/3] w-28 shrink-0 rounded-xl md:aspect-[16/9] md:w-full" />
                 <span className="block font-bold leading-snug group-hover:text-bright md:mt-4 md:text-lg">{nw(item.title)}</span>
               </Link>
             </li>

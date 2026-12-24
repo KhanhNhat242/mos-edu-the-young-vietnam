@@ -172,12 +172,22 @@ Theo bản mô tả giao diện ngày 24/12/2026. Giá trị khai báo trong `ap
 
 | Mục | Quy định |
 |---|---|
-| Màu | Nền trắng và `#F4F8FD` xen kẽ; chính `#0A3D8F`; nhấn `#2563EB`, `#3B82F6`; chân trang `#0B1220`. Xanh lá: thành công, giảm giá. Hổ phách: chờ, cảnh báo. Đỏ nhạt: hết hạn, lỗi |
+| Màu | Nền trắng và `#F4F8FD` xen kẽ; chính `#0A3D8F`; nhấn `#2563EB`, `#3B82F6`; chân trang `#0B1220`. Xanh lá `#15803D`: thành công, giảm giá. Hổ phách `#B45309`: chờ, cảnh báo. Đỏ `#DC2626`: hết hạn, lỗi (chữ trên nền đỏ nhạt `#FEF2F2` dùng `#B91C1C`) |
+| Tương phản | Chữ đạt 4.5:1, viền ô nhập đạt 3:1. `#3B82F6` chỉ dùng cho trang trí, icon lớn, viền và chữ trên nền chân trang; không làm chữ trên nền sáng, không làm nền cho chữ trắng |
 | Chữ | Be Vietnam Pro, đậm 700/600, thường 400 |
 | Khoảng đệm dọc của khối | Máy tính 72-104px, điện thoại 48-64px theo từng khối |
 | Hero | Vừa đúng một màn hình |
 | Dòng cuối | Không để một chữ đứng riêng ở dòng cuối: dùng `nw()` trong `lib/format.ts` hoặc `text-balance` |
 | Màn hình lớn | Từ 1536px cả trang phóng theo bề ngang, không để trống hai bên |
+| Phong cách chung | Khối màu đặc, không chuyển sắc. Thẻ phân tách bằng viền; chỉ menu xổ và popup có bóng. Bo góc 12px cho nút, ô nhập; 16-20px cho thẻ, khối lớn |
+| Tiêu đề | Một màu. Không tô xanh một phần câu, không thêm nhãn viên thuốc hay số thứ tự trang trí phía trên |
+| Hình minh họa | Cho thấy đúng thứ học viên gặp (bảng tính có số liệu cộng đúng, phiếu học phí 0đ, tờ lịch, chứng chỉ): `Scene` trong `components/ui/scene.tsx` và `components/ui/art.tsx`. Không dùng icon chung chung trong ô màu, thanh xám giả nội dung, vòng tròn mờ, blob |
+| Nút, liên kết | Không gắn mũi tên trang trí |
+| Trạng thái | Luôn có chữ và biểu tượng, không chỉ dựa vào màu (`Tag`, lỗi form) |
+| Dải tự chạy | Dừng khi rê chuột hoặc focus, có nút dừng chung (`MotionZone`). Khi máy bật giảm chuyển động: thành lưới tĩnh, bỏ hiệu ứng lật trang |
+| Đăng ký, thanh toán | Trên máy tính, tổng tiền và nút Thanh toán luôn thấy trong cột tóm tắt |
+| Tài khoản, lịch thi | Gọn, kẻ mảnh, không bóng, số thẳng cột (class `swiss`) |
+| Tin tức | Kiểu tạp chí: chủ đề nổi bật, hàng bài ngăn bằng đường kẻ |
 
 ---
 
@@ -519,3 +529,5 @@ Tab "Mô tả website" bị ẩn trong Google Sheet, nhiều chỗ khác hẳn c
 |---|---|---|
 | 24/12/2026 | Tạo tài liệu | Phiếu dev MOS Edu, Google Sheet gốc |
 | 24/12/2026 | Đổi đường dẫn `/mos` thành `/dao-tao-mos`, bỏ mã đơn khỏi URL thanh toán. Thêm mục 3.6 Quy cách giao diện | Bản mô tả giao diện người dùng gửi |
+| 24/12/2026 | Mục 3.6: chốt mã màu trạng thái, quy định tương phản, phong cách theo từng mảng, nút dừng cho dải tự chạy | Bản mô tả phong cách người dùng gửi |
+| 24/12/2026 | Mục 3.6: thay phần bóng mềm bằng viền, quy định tiêu đề một màu, hình minh họa đúng nội dung, bỏ họa tiết trang trí chung chung | Người dùng yêu cầu bỏ các phần giống mẫu AI |

@@ -1,51 +1,19 @@
 import { BIZ } from "@/lib/business";
 import { formatVnd } from "@/lib/format";
-import { useId } from "react";
 import type { AppKind } from "@/lib/types";
-import { Icon, type IconName } from "./icon";
 
 /** Hình minh họa tự vẽ cho dự án. Thay bằng ảnh thật khi Trung tâm gửi tư liệu (Q13). */
 
 type ArtProps = { className?: string };
 const FONT = { fontFamily: "inherit" } as const;
 
-const TILE_TONES = {
-  blue: "from-[#5ea1ff] to-[#1d56d8]",
-  green: "from-[#4fd18b] to-[#12814a]",
-  orange: "from-[#ffb16b] to-[#e0561b]",
-  yellow: "from-[#ffd766] to-[#f0a010]",
-  white: "from-white to-[#e3eeff] text-bright!",
-  navy: "from-[#2f63c9] to-[#0a2a6b]",
-};
-
-/** Ô biểu tượng nổi khối. Cỡ theo font-size của phần tử cha (1em). */
-export function Tile({ icon, tone = "blue", className = "" }: { icon: IconName; tone?: keyof typeof TILE_TONES; className?: string }) {
-  return (
-    <span aria-hidden="true" className={`inline-grid size-[1em] shrink-0 place-items-center rounded-[26%] bg-linear-to-br text-white shadow-[inset_0_0.05em_0.05em_rgb(255_255_255/0.55),inset_0_-0.05em_0.08em_rgb(6_26_74/0.25),0_0.18em_0.3em_-0.1em_rgb(6_26_74/0.5)] ${TILE_TONES[tone]} ${className}`}>
-      <Icon name={icon} className="size-[56%]" />
-    </span>
-  );
-}
-
-const APP = {
-  excel: { from: "#4fd18b", to: "#12814a" },
-  word: { from: "#5ea1ff", to: "#1d56d8" },
-  powerpoint: { from: "#ffb16b", to: "#e0561b" },
-};
+const APP = { excel: "#15803d", word: "#2563eb", powerpoint: "#d9480f" };
 
 /** Biểu tượng riêng cho bảng tính, văn bản, trình chiếu (không dùng logo Microsoft). */
 export function AppTile({ app, className = "size-12" }: { app: AppKind; className?: string }) {
-  const id = useId(); // Id riêng: Next giữ trang cũ ở dạng ẩn, trùng id sẽ làm mất màu gradient.
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
-      <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor={APP[app].from} />
-          <stop offset="1" stopColor={APP[app].to} />
-        </linearGradient>
-      </defs>
-      <rect width="64" height="64" rx="17" fill={`url(#${id})`} />
-      <path d="M6 18C6 11 11 6 18 6h28c7 0 12 5 12 12v2C44 12 22 12 6 24z" fill="#fff" opacity=".2" />
+      <rect width="64" height="64" rx="10" fill={APP[app]} />
       {app === "excel" && (
         <g fill="#fff">
           <rect x="15" y="16" width="34" height="32" rx="5" opacity=".28" />
@@ -78,26 +46,15 @@ export function AppTile({ app, className = "size-12" }: { app: AppKind; classNam
 
 /** Nhân vật "tờ giấy biết cười", giữ vai trò dẫn chuyện. */
 export function Buddy({ className = "", waving = true }: ArtProps & { waving?: boolean }) {
-  const id = useId();
   return (
     <svg viewBox="0 0 200 210" className={className} aria-hidden="true">
-      <defs>
-        <linearGradient id={`${id}-body`} x1="0" y1="0" x2=".6" y2="1">
-          <stop stopColor="#fff" />
-          <stop offset="1" stopColor="#cfe1ff" />
-        </linearGradient>
-        <linearGradient id={`${id}-cap`} x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor="#3b82f6" />
-          <stop offset="1" stopColor="#0a3d8f" />
-        </linearGradient>
-      </defs>
       <ellipse cx="100" cy="200" rx="54" ry="7" fill="#061a4a" opacity=".22" />
       <path d={waving ? "M151 116c18-2 28-20 26-41" : "M151 122c16 6 24 20 22 36"} stroke="#0a3d8f" strokeWidth="11" strokeLinecap="round" fill="none" />
       <circle cx={waving ? 177 : 173} cy={waving ? 71 : 161} r="11" fill="#ffd766" />
       <path d="M49 124c-16 4-25 17-24 33" stroke="#0a3d8f" strokeWidth="11" strokeLinecap="round" fill="none" />
       <circle cx="25" cy="160" r="11" fill="#ffd766" />
       <path d="M78 182v14M122 182v14" stroke="#0a3d8f" strokeWidth="12" strokeLinecap="round" />
-      <path d="M46 62a18 18 0 0118-18h58l32 31v93a18 18 0 01-18 18H64a18 18 0 01-18-18z" fill={`url(#${id}-body)`} />
+      <path d="M46 62a18 18 0 0118-18h58l32 31v93a18 18 0 01-18 18H64a18 18 0 01-18-18z" fill="#d5e5ff" />
       <path d="M122 44l32 31h-20a12 12 0 01-12-12z" fill="#93bdff" />
       <ellipse cx="79" cy="108" rx="9" ry="12" fill="#0b1f4d" />
       <ellipse cx="121" cy="108" rx="9" ry="12" fill="#0b1f4d" />
@@ -108,7 +65,7 @@ export function Buddy({ className = "", waving = true }: ArtProps & { waving?: b
       <path d="M88 126c5 10 19 10 24 0z" fill="#0b1f4d" />
       <rect x="66" y="150" width="68" height="7" rx="3.500" fill="#93bdff" />
       <rect x="66" y="164" width="44" height="7" rx="3.500" fill="#bcd6ff" />
-      <path d="M100 6l58 24-58 24-58-24z" fill={`url(#${id}-cap)`} />
+      <path d="M100 6l58 24-58 24-58-24z" fill="#2563eb" />
       <path d="M70 41v14c14 9 46 9 60 0V41l-30 13z" fill="#0a2f73" />
       <path d="M158 30v25" stroke="#ffd766" strokeWidth="4" strokeLinecap="round" />
       <circle cx="158" cy="59" r="6" fill="#ffd766" />
@@ -120,44 +77,64 @@ const Bar = ({ x, y, w, h = 8, c = "#dbe6f7" }: { x: number; y: number; w: numbe
   <rect x={x} y={y} width={w} height={h} rx={h / 2} fill={c} />
 );
 
-/** Màn hình phần mềm: đề bài bên trái, kết quả chấm từng thao tác bên phải. */
+/** Bảng tính mẫu: số liệu tự đặt nhưng cộng đúng, để hình đọc được như một bài làm thật. */
+const SHEET = [
+  ["Mặt hàng", "Số lượng", "Đơn giá", "Thành tiền"],
+  ["Bút bi", "120", "4.000", "480.000"],
+  ["Vở kẻ ngang", "80", "12.000", "960.000"],
+  ["Thước kẻ", "45", "6.000", "270.000"],
+  ["Kẹp giấy", "60", "9.000", "540.000"],
+  ["Tổng", "", "", "2.250.000"],
+];
+const CHECKS = [
+  ["Nhập đúng hàm SUM", "Ô D6"],
+  ["Chọn đúng vùng dữ liệu", "D2:D5"],
+  ["Chèn biểu đồ cột", "Từ cột Thành tiền"],
+  ["Đặt tiêu đề biểu đồ", "Biểu đồ chưa có tiêu đề"],
+];
+const COLS = [44, 156, 226, 296, 384];
+
+/** Màn hình phần mềm: bài làm bên trái, kết quả chấm từng thao tác bên phải. */
 export function ScoreScreen({ className = "" }: ArtProps) {
-  const rows = ["Nhập đúng hàm SUM", "Chọn đúng vùng dữ liệu", "Định dạng số tiền", "Tạo biểu đồ cột"];
   return (
     <svg viewBox="0 0 640 420" className={className} role="img" aria-label="Hình minh họa màn hình chấm vi điểm" style={FONT}>
-      <rect width="640" height="420" fill="#f4f8fd" />
-      <rect width="640" height="44" fill="#fff" />
-      <circle cx="26" cy="22" r="9" fill="#2563eb" />
-      <text x="44" y="27" fontSize="14" fontWeight="700" fill="#0f1f3d">Bài luyện Excel</text>
-      <rect x="520" y="10" width="102" height="25" rx="12.500" fill="#e8f8ee" />
-      <text x="571" y="27" fontSize="12" fontWeight="700" fill="#15803d" textAnchor="middle">Đã nộp bài</text>
-      <rect x="18" y="60" width="352" height="342" rx="14" fill="#fff" />
-      <Bar x={36} y={80} w={150} h={11} c="#0f1f3d" />
-      <Bar x={36} y={102} w={260} />
-      <g>
-        {[0, 1, 2, 3, 4].map((r) =>
-          [0, 1, 2, 3].map((c) => (
-            <rect key={`${r}${c}`} x={36 + c * 79} y={126 + r * 28} width="76" height="25" rx="4" fill={r === 0 ? "#0a3d8f" : c === 3 ? "#e8f8ee" : "#eef4fd"} />
-          )),
-        )}
-        {[1, 2, 3, 4].map((r) => [0, 1, 2, 3].map((c) => <Bar key={`b${r}${c}`} x={46 + c * 79} y={135 + r * 28} w={c === 0 ? 48 : 34} h={7} c={c === 3 ? "#5cc58c" : "#b9cdec"} />))}
-        {[0, 1, 2, 3].map((c) => <Bar key={`h${c}`} x={46 + c * 79} y={135} w={40} h={7} c="#8fb4f5" />)}
-      </g>
-      <rect x="271" y="236" width="82" height="31" rx="5" fill="none" stroke="#2563eb" strokeWidth="3" />
-      {[46, 74, 58, 96, 82].map((h, i) => (
-        <rect key={i} x={52 + i * 60} y={384 - h} width="34" height={h} rx="6" fill={i === 3 ? "#2563eb" : "#a9c9ff"} />
+      <rect width="640" height="420" fill="#fff" />
+      <rect width="640" height="40" fill="#15803d" />
+      <text x="18" y="26" fontSize="15" fontWeight="700" fill="#fff">Bài luyện Excel</text>
+      <text x="622" y="26" fontSize="13" fontWeight="600" fill="#fff" textAnchor="end">Đã nộp bài</text>
+      <path d="M0 72h384M66 40v32" stroke="#d5dfed" />
+      <text x="18" y="61" fontSize="13" fontWeight="600" fill="#0f1f3d">D6</text>
+      <text x="80" y="61" fontSize="13" fill="#0f1f3d">=SUM(D2:D5)</text>
+      <rect y="72" width="384" height="22" fill="#eef2f8" />
+      <rect y="72" width="44" height="178" fill="#eef2f8" />
+      {["A", "B", "C", "D"].map((name, i) => <text key={name} x={(COLS[i] + COLS[i + 1]) / 2} y="87" fontSize="12" fontWeight={i === 3 ? 700 : 400} fill={i === 3 ? "#15803d" : "#4d5d7a"} textAnchor="middle">{name}</text>)}
+      <path d={`M0 94h384${SHEET.map((_, r) => `M0 ${120 + r * 26}h384`).join("")}${COLS.map((x) => `M${x} 72v178`).join("")}`} stroke="#d5dfed" fill="none" />
+      {SHEET.map((row, r) => (
+        <g key={row[0]} fontSize="12.500" fill="#0f1f3d">
+          <text x="22" y={111 + r * 26} fill="#4d5d7a" textAnchor="middle">{r + 1}</text>
+          {row.map((cell, c) => <text key={c} x={c ? COLS[c + 1] - 7 : 51} y={111 + r * 26} fontWeight={r === 0 || r === 5 ? 700 : 400} textAnchor={c ? "end" : "start"}>{cell}</text>)}
+        </g>
       ))}
-      <rect x="386" y="60" width="236" height="342" rx="14" fill="#fff" />
-      <text x="404" y="90" fontSize="15" fontWeight="700" fill="#0f1f3d">Kết quả vi điểm</text>
-      <circle cx="504" cy="148" r="38" fill="none" stroke="#e3edfb" strokeWidth="11" />
-      <circle cx="504" cy="148" r="38" fill="none" stroke="#2563eb" strokeWidth="11" strokeLinecap="round" strokeDasharray="179 239" transform="rotate(-90 504 148)" />
-      <text x="504" y="155" fontSize="19" fontWeight="700" fill="#0a3d8f" textAnchor="middle">3/4</text>
-      {rows.map((row, i) => (
-        <g key={row} transform={`translate(400 ${206 + i * 47})`}>
-          <rect width="208" height="39" rx="11" fill={i === 3 ? "#fff5e2" : "#f1f7ff"} />
-          <circle cx="21" cy="19.500" r="10" fill={i === 3 ? "#f0a010" : "#22a35d"} />
-          <path d={i === 3 ? "M21 14.500v6M21 24v.2" : "M16.500 19.500l3.300 3.300 6-6.300"} stroke="#fff" strokeWidth="2.400" strokeLinecap="round" fill="none" />
-          <text x="39" y="24" fontSize="12.500" fontWeight="500" fill="#0f1f3d">{row}</text>
+      <rect x="296" y="224" width="88" height="26" fill="none" stroke="#15803d" strokeWidth="2.500" />
+      <path d="M44 384h322" stroke="#8b9ab3" />
+      {[480, 960, 270, 540].map((value, i) => (
+        <g key={value}>
+          <rect x={66 + i * 80} y={384 - value * 0.1} width="40" height={value * 0.1} fill="#2563eb" />
+          <text x={86 + i * 80} y={378 - value * 0.1} fontSize="11.500" fill="#4d5d7a" textAnchor="middle">{value}</text>
+          <text x={86 + i * 80} y="402" fontSize="12" fill="#0f1f3d" textAnchor="middle">{["Bút bi", "Vở", "Thước", "Kẹp giấy"][i]}</text>
+        </g>
+      ))}
+      <rect x="384" y="40" width="256" height="380" fill="#f4f8fd" />
+      <path d="M384 40v380" stroke="#d5dfed" />
+      <text x="406" y="74" fontSize="16" fontWeight="700" fill="#0f1f3d">Kết quả vi điểm</text>
+      <text x="406" y="120" fontSize="36" fontWeight="700" fill="#0a3d8f">3/4</text>
+      <text x="480" y="118" fontSize="14" fill="#4d5d7a">thao tác đúng</text>
+      {CHECKS.map(([name, note], i) => (
+        <g key={name} transform={`translate(406 ${142 + i * 66})`}>
+          <path d="M0 0h216" stroke="#d5dfed" />
+          <path d={i === 3 ? "M3 21l11 11M14 21l-11 11" : "M1 27l5.500 5.500 10-12"} stroke={i === 3 ? "#b91c1c" : "#15803d"} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+          <text x="30" y="28" fontSize="14.500" fontWeight="600" fill="#0f1f3d">{name}</text>
+          <text x="30" y="48" fontSize="13" fill={i === 3 ? "#b91c1c" : "#4d5d7a"}>{note}</text>
         </g>
       ))}
     </svg>
@@ -179,27 +156,31 @@ export function ClassroomArt({ className = "" }: ArtProps) {
   );
   return (
     <svg viewBox="0 0 560 460" className={className} role="img" aria-label="Hình minh họa lớp học trực tuyến có giáo viên" style={FONT}>
-      <rect x="16" y="24" width="528" height="400" rx="26" fill="#fff" />
-      <rect x="34" y="42" width="348" height="252" rx="18" fill="#dbe9ff" />
-      <rect x="58" y="66" width="176" height="128" rx="12" fill="#fff" />
-      {[34, 58, 46, 80].map((h, i) => <rect key={i} x={76 + i * 38} y={180 - h} width="24" height={h} rx="5" fill={["#a9c9ff", "#5ea1ff", "#a9c9ff", "#2563eb"][i]} />)}
+      <rect x="16" y="24" width="528" height="400" rx="12" fill="#fff" />
+      <rect x="34" y="42" width="348" height="252" rx="6" fill="#dbe9ff" />
+      <rect x="58" y="66" width="176" height="128" rx="4" fill="#fff" />
+      <text x="74" y="94" fontSize="15" fontWeight="700" fill="#0f1f3d">Hàm tính tổng</text>
+      <path d="M74 106h144" stroke="#d5dfed" strokeWidth="1.500" />
+      <text x="74" y="132" fontSize="15" fontWeight="600" fill="#15803d">=SUM(D2:D5)</text>
+      <text x="74" y="156" fontSize="13" fill="#4d5d7a">Cộng cột Thành tiền</text>
+      <text x="74" y="177" fontSize="13" fill="#4d5d7a">từ ô D2 đến ô D5</text>
       {person(294, 206, 1.18, "#2563eb", "#3a2418")}
-      <rect x="50" y="250" width="104" height="30" rx="15" fill="#0f1f3d" />
+      <rect x="50" y="250" width="104" height="30" rx="5" fill="#0f1f3d" />
       <text x="102" y="270" fontSize="14" fontWeight="600" fill="#fff" textAnchor="middle">Giáo viên</text>
       {[
-        ["#ffe2c4", "#e0561b", "#1d1a2b"],
-        ["#d3f3e0", "#12814a", "#4a2c17"],
-        ["#e5dcff", "#6d4bd1", "#1d1a2b"],
+        ["#e6edf8", "#c2410c", "#1d1a2b"],
+        ["#dbe6f7", "#15803d", "#4a2c17"],
+        ["#cfddf3", "#0a3d8f", "#1d1a2b"],
       ].map(([bg, shirt, hair], i) => (
         <g key={bg}>
           <svg x="398" y={42 + i * 86} width="128" height="80" viewBox="0 0 128 80">
-            <rect width="128" height="80" rx="14" fill={bg} />
+            <rect width="128" height="80" rx="6" fill={bg} />
             {person(64, 40, 0.62, shirt, hair)}
           </svg>
         </g>
       ))}
       <g transform="translate(34 312)">
-        <rect width="492" height="94" rx="18" fill="#f4f8fd" />
+        <rect width="492" height="94" rx="6" fill="#f4f8fd" />
         <circle cx="48" cy="47" r="23" fill="#e5484d" />
         <circle cx="48" cy="47" r="9" fill="#fff" />
         <text x="86" y="42" fontSize="17" fontWeight="700" fill="#0f1f3d">Record buổi học</text>
@@ -211,39 +192,31 @@ export function ClassroomArt({ className = "" }: ArtProps) {
   );
 }
 
-/** Chồng tài liệu ôn tập. */
+/** Trang tài liệu ôn tập đặt trên các trang của hai môn còn lại. */
 export function PapersArt({ className = "" }: ArtProps) {
+  const tasks = ["Tính tổng cột Thành tiền", "Định dạng số có dấu phân cách", "Chèn biểu đồ cột từ D2:D5", "Đặt tiêu đề cho biểu đồ"];
   return (
     <svg viewBox="0 0 560 460" className={className} role="img" aria-label="Hình minh họa bộ tài liệu ôn tập" style={FONT}>
-      <circle cx="280" cy="230" r="200" fill="#dbe9ff" opacity=".6" />
-      <g transform="rotate(-11 190 250)">
-        <rect x="84" y="86" width="220" height="292" rx="18" fill="#a9c9ff" />
-        <Bar x={110} y={120} w={120} h={12} c="#fff" />
-        {[0, 1, 2, 3].map((i) => <Bar key={i} x={110} y={150 + i * 24} w={i % 2 ? 130 : 164} h={9} c="#d6e6ff" />)}
-      </g>
-      <g transform="rotate(9 370 250)">
-        <rect x="262" y="78" width="220" height="292" rx="18" fill="#0a3d8f" />
-        <Bar x={288} y={112} w={110} h={12} c="#fff" />
-        {[0, 1, 2, 3, 4].map((i) => <Bar key={i} x={288} y={142 + i * 24} w={i % 2 ? 120 : 164} h={9} c="#3b6fc4" />)}
-      </g>
-      <rect x="164" y="62" width="236" height="322" rx="20" fill="#fff" />
-      <rect x="164" y="62" width="236" height="78" rx="20" fill="#2563eb" />
-      <rect x="164" y="110" width="236" height="30" fill="#2563eb" />
-      <text x="188" y="98" fontSize="17" fontWeight="700" fill="#fff">Tài liệu ôn tập</text>
-      <text x="188" y="122" fontSize="14" fill="#dbe9ff">Sát đề thi thật</text>
-      {[0, 1, 2, 3].map((i) => (
-        <g key={i} transform={`translate(188 ${162 + i * 50})`}>
-          <rect width="28" height="28" rx="8" fill={i === 3 ? "#eaf1fc" : "#22a35d"} />
-          {i < 3 && <path d="M8 14.500l4.500 4.500 8-9" stroke="#fff" strokeWidth="3" strokeLinecap="round" fill="none" />}
-          <Bar x={42} y={3} w={134} h={9} c="#b9cdec" />
-          <Bar x={42} y={18} w={90} h={7} />
+      {[["Word", "#2563eb", 60], ["PowerPoint", "#c2410c", 100]].map(([name, color, x], i) => (
+        <g key={name} transform={`translate(${x} ${30 + i * 26})`}>
+          <rect width="320" height="374" fill="#fff" stroke="#a9c3ea" strokeWidth="1.500" />
+          <rect width="320" height="26" fill={color as string} />
+          <text x="14" y="18.500" fontSize="14" fontWeight="700" fill="#fff">{name}</text>
         </g>
       ))}
-      <g transform="translate(372 300) rotate(38)">
-        <rect x="-14" y="-72" width="28" height="112" rx="6" fill="#ffd766" />
-        <rect x="-14" y="-88" width="28" height="22" rx="7" fill="#ff9db0" />
-        <path d="M-14 40h28L0 68z" fill="#ffe9c9" />
-        <path d="M-5 58h10L0 68z" fill="#0b1f4d" />
+      <g transform="translate(140 82)">
+        <rect width="340" height="360" fill="#fff" stroke="#a9c3ea" strokeWidth="1.500" />
+        <rect width="340" height="58" fill="#15803d" />
+        <text x="24" y="37" fontSize="20" fontWeight="700" fill="#fff">Tài liệu ôn tập Excel</text>
+        <text x="24" y="92" fontSize="15" fill="#4d5d7a">Các thao tác cần luyện</text>
+        {tasks.map((task, i) => (
+          <g key={task} transform={`translate(24 ${110 + i * 58})`}>
+            <path d="M0 0h292" stroke="#d5dfed" strokeWidth="1.500" />
+            <rect y="19" width="20" height="20" rx="3" fill="none" stroke="#4d5d7a" strokeWidth="1.800" />
+            {i < 3 && <path d="M4.500 29l4.500 4.500 8-10" stroke="#15803d" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none" />}
+            <text x="34" y="34.500" fontSize="16" fontWeight="500" fill="#0f1f3d">{task}</text>
+          </g>
+        ))}
       </g>
     </svg>
   );
@@ -253,14 +226,14 @@ export function PapersArt({ className = "" }: ArtProps) {
 export function DepositArt({ className = "" }: ArtProps) {
   return (
     <svg viewBox="0 0 560 420" className={className} role="img" aria-label="Hình minh họa lớp học miễn phí, chỉ đặt cọc" style={FONT}>
-      <rect x="40" y="34" width="480" height="352" rx="28" fill="#fff" />
+      <rect x="40" y="34" width="480" height="352" rx="12" fill="#fff" />
       <text x="72" y="84" fontSize="19" fontWeight="700" fill="#0f1f3d">Đăng ký lớp Excel Specialist</text>
       {[
         ["Học phí", "0đ", "#15803d"],
         ["Phí cọc mỗi môn", formatVnd(BIZ.depositPerCourse), "#0f1f3d"],
       ].map(([label, value, color], i) => (
         <g key={label} transform={`translate(72 ${112 + i * 66})`}>
-          <rect width="416" height="54" rx="14" fill="#f4f8fd" />
+          <rect width="416" height="54" rx="6" fill="#f4f8fd" />
           <text x="20" y="33" fontSize="16" fill="#4d5d7a">{label}</text>
           <text x="396" y="34" fontSize="18" fontWeight="700" fill={color} textAnchor="end">{value}</text>
         </g>
@@ -280,7 +253,7 @@ export function DepositArt({ className = "" }: ArtProps) {
 export function HoldArt({ className = "" }: ArtProps) {
   return (
     <svg viewBox="0 0 560 420" className={className} role="img" aria-label="Hình minh họa phí cọc được bảo lưu trong ba mùa thi" style={FONT}>
-      <rect x="40" y="34" width="480" height="352" rx="28" fill="#fff" />
+      <rect x="40" y="34" width="480" height="352" rx="12" fill="#fff" />
       <text x="72" y="84" fontSize="19" fontWeight="700" fill="#0f1f3d">Thời gian bảo lưu phí cọc</text>
       <path d="M124 196h312" stroke="#dbe9ff" strokeWidth="12" strokeLinecap="round" />
       <path d="M124 196h156" stroke="#2563eb" strokeWidth="12" strokeLinecap="round" />
@@ -291,7 +264,7 @@ export function HoldArt({ className = "" }: ArtProps) {
           <text y="68" fontSize="16" fontWeight="600" fill="#0f1f3d" textAnchor="middle">{label}</text>
         </g>
       ))}
-      <rect x="72" y="300" width="416" height="58" rx="16" fill="#e8f8ee" />
+      <rect x="72" y="300" width="416" height="58" rx="6" fill="#e8f8ee" />
       <text x="280" y="335" fontSize="16" fontWeight="600" fill="#15803d" textAnchor="middle">Học lại hoặc thi mà không nộp thêm cọc</text>
     </svg>
   );
@@ -301,8 +274,8 @@ export function HoldArt({ className = "" }: ArtProps) {
 export function CalendarArt({ className = "" }: ArtProps) {
   return (
     <svg viewBox="0 0 560 420" className={className} role="img" aria-label="Hình minh họa chọn ngày và giờ thi" style={FONT}>
-      <rect x="40" y="34" width="300" height="352" rx="28" fill="#fff" />
-      <path d="M40 62a28 28 0 0128-28h244a28 28 0 0128 28v36H40z" fill="#0a3d8f" />
+      <rect x="40" y="34" width="300" height="352" rx="12" fill="#fff" />
+      <path d="M40 46a12 12 0 0112-12h276a12 12 0 0112 12v52H40z" fill="#0a3d8f" />
       <text x="190" y="75" fontSize="19" fontWeight="700" fill="#fff" textAnchor="middle">Chọn ngày thi</text>
       {Array.from({ length: 30 }, (_, i) => {
         const x = 62 + (i % 6) * 44;
@@ -311,14 +284,14 @@ export function CalendarArt({ className = "" }: ArtProps) {
         const open = [4, 8, 15, 20, 25].includes(i);
         return (
           <g key={i}>
-            <rect x={x} y={y} width="36" height="38" rx="10" fill={on ? "#2563eb" : open ? "#dbe9ff" : "#f4f8fd"} />
+            <rect x={x} y={y} width="36" height="38" rx="4" fill={on ? "#2563eb" : open ? "#dbe9ff" : "#f4f8fd"} />
             <text x={x + 18} y={y + 25} fontSize="14" fontWeight={open ? 700 : 400} fill={on ? "#fff" : open ? "#0a3d8f" : "#7d8ba5"} textAnchor="middle">{i + 1}</text>
           </g>
         );
       })}
       {["07:45 - 09:30", "09:30 - 11:00", "14:00 - 15:30"].map((time, i) => (
         <g key={time} transform={`translate(360 ${88 + i * 84})`}>
-          <rect width="166" height="66" rx="18" fill={i === 1 ? "#2563eb" : "#fff"} />
+          <rect width="166" height="66" rx="8" fill={i === 1 ? "#2563eb" : "#fff"} />
           <text x="83" y="39" fontSize="17" fontWeight="600" fill={i === 1 ? "#fff" : "#0f1f3d"} textAnchor="middle">{time}</text>
         </g>
       ))}
@@ -326,27 +299,20 @@ export function CalendarArt({ className = "" }: ArtProps) {
   );
 }
 
-/** Bảng điểm giữ chỗ, cố ý không có tên hay điểm số. */
-export function ScoreReportArt({ className = "", tone = 0 }: ArtProps & { tone?: number }) {
-  const [bg, accent] = [["#dbe9ff", "#2563eb"], ["#d9f3e5", "#12814a"], ["#ffe6d1", "#e0561b"], ["#e4e9f7", "#0a3d8f"]][tone % 4];
+/** Bảng điểm giữ chỗ, cố ý để trống tên và điểm số. */
+export function ScoreReportArt({ className = "" }: ArtProps) {
   return (
-    <svg viewBox="0 0 360 260" className={className} aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-      <rect width="360" height="260" fill={bg} />
-      <circle cx="320" cy="30" r="90" fill="#fff" opacity=".35" />
-      <g transform="rotate(-4 180 130)">
-        <rect x="66" y="26" width="228" height="240" rx="12" fill="#fff" />
-        <rect x="66" y="26" width="228" height="12" rx="6" fill={accent} />
-        <Bar x={92} y={58} w={120} h={12} c="#0f1f3d" />
-        <Bar x={92} y={80} w={80} h={8} />
-        {[0, 1, 2].map((i) => (
-          <g key={i}>
-            <Bar x={92} y={112 + i * 26} w={176} h={10} c="#e8eff9" />
-            <Bar x={92} y={112 + i * 26} w={[150, 126, 164][i]} h={10} c={accent} />
-          </g>
-        ))}
-        <circle cx="250" cy="78" r="19" fill="#ffd766" />
-        <path d="M242 78l6 6 11-12" stroke="#7a4b00" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-      </g>
+    <svg viewBox="0 0 360 270" className={className} aria-hidden="true" preserveAspectRatio="xMidYMin slice" style={FONT}>
+      <rect width="360" height="270" fill="#dbe6f7" />
+      <rect x="46" y="24" width="268" height="260" fill="#fff" stroke="#a9c3ea" />
+      <text x="66" y="56" fontSize="16" fontWeight="700" fill="#0a3d8f">Bảng điểm MOS</text>
+      <path d="M66 70h228" stroke="#0a3d8f" strokeWidth="2" />
+      {["Họ và tên", "Môn thi", "Ngày thi", "Điểm"].map((label, i) => (
+        <g key={label}>
+          <text x="66" y={98 + i * 32} fontSize="13" fill="#4d5d7a">{label}</text>
+          <path d={`M150 ${101 + i * 32}h144`} stroke="#a9b8d0" strokeDasharray="2 3" />
+        </g>
+      ))}
     </svg>
   );
 }
@@ -354,10 +320,9 @@ export function ScoreReportArt({ className = "", tone = 0 }: ArtProps & { tone?:
 export function CertificateArt({ className = "" }: ArtProps) {
   return (
     <svg viewBox="0 0 320 236" className={className} aria-hidden="true" style={FONT}>
-      <rect width="320" height="220" rx="20" fill="#fff" />
-      <rect x="13" y="13" width="294" height="194" rx="12" fill="none" stroke="#a9c9ff" strokeWidth="3" />
-      <path d="M13 160c70-34 120 26 294-20v55a12 12 0 01-12 12H25a12 12 0 01-12-12z" fill="#dbe9ff" />
-      <text x="160" y="62" fontSize="21" fontWeight="700" fill="#0a3d8f" textAnchor="middle" letterSpacing="2">CHỨNG CHỈ</text>
+      <rect width="320" height="220" rx="4" fill="#fff" />
+      <rect x="13" y="13" width="294" height="194" fill="none" stroke="#0a3d8f" strokeWidth="2" />
+      <text x="160" y="62" fontSize="21" fontWeight="700" fill="#0a3d8f" textAnchor="middle">Chứng chỉ</text>
       <Bar x={84} y={82} w={152} h={10} c="#0f1f3d" />
       <Bar x={106} y={104} w={108} h={8} c="#b9cdec" />
       <Bar x={36} y={176} w={80} h={7} c="#8fb4f5" />
@@ -376,50 +341,26 @@ export function DeviceArt({ className = "" }: ArtProps) {
         <div className="overflow-hidden rounded-t-[1.1rem] border-[0.55rem] border-b-0 border-[#10192c] bg-[#10192c]">
           <ScoreScreen className="block w-full rounded-t-md" />
         </div>
-        <div className="relative -mx-[5%] h-4 rounded-b-[1rem] bg-linear-to-b from-[#dfe6f0] to-[#9fabbd] shadow-float lg:h-5">
+        <div className="relative -mx-[5%] h-4 rounded-b-[1rem] bg-[#c3ccd9] lg:h-5">
           <div className="absolute left-1/2 top-0 h-1.5 w-[16%] -translate-x-1/2 rounded-b-md bg-[#8c99ad]" />
         </div>
       </div>
-      <div className="absolute -bottom-3 left-0 w-[23%] overflow-hidden rounded-[1.1rem] border-4 border-[#10192c] bg-white shadow-float lg:border-[0.4rem]">
+      <div className="absolute -bottom-3 left-0 w-[23%] overflow-hidden rounded-[1.1rem] border-4 border-[#10192c] bg-white lg:border-[0.4rem]">
         <svg viewBox="0 0 160 320" className="block w-full" aria-hidden="true" style={FONT}>
-          <rect width="160" height="320" fill="#f4f8fd" />
-          <path d="M0 0h160v116c-50 22-110 22-160 0z" fill="#2563eb" />
+          <rect width="160" height="320" fill="#fff" />
+          <rect width="160" height="58" fill="#15803d" />
           <rect x="54" y="8" width="52" height="11" rx="5.500" fill="#10192c" />
-          <text x="80" y="52" fontSize="15" fontWeight="700" fill="#fff" textAnchor="middle">Luyện thi</text>
-          <circle cx="80" cy="104" r="33" fill="#fff" />
-          <path d="M64 104l11 11 22-24" stroke="#2563eb" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-          {[0, 1, 2].map((i) => (
-            <g key={i} transform={`translate(14 ${154 + i * 50})`}>
-              <rect width="132" height="42" rx="12" fill="#fff" />
-              <rect x="9" y="9" width="24" height="24" rx="7" fill={["#22a35d", "#2563eb", "#e0561b"][i]} />
-              <Bar x={42} y={11} w={76} h={8} c="#8fa6cb" />
-              <Bar x={42} y={25} w={50} h={6} />
+          <text x="14" y="45" fontSize="14" fontWeight="700" fill="#fff">Kết quả vi điểm</text>
+          <text x="14" y="102" fontSize="33" fontWeight="700" fill="#0a3d8f">3/4</text>
+          <text x="14" y="124" fontSize="13" fill="#4d5d7a">thao tác đúng</text>
+          {["Hàm SUM", "Vùng dữ liệu", "Biểu đồ cột", "Tiêu đề"].map((name, i) => (
+            <g key={name} transform={`translate(14 ${140 + i * 42})`}>
+              <path d="M0 0h132" stroke="#d5dfed" />
+              <path d={i === 3 ? "M2 16l10 10M12 16l-10 10" : "M1 21l4.500 4.500 8-9.500"} stroke={i === 3 ? "#b91c1c" : "#15803d"} strokeWidth="2.800" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+              <text x="26" y="26" fontSize="13.500" fontWeight="500" fill="#0f1f3d">{name}</text>
             </g>
           ))}
         </svg>
-      </div>
-    </div>
-  );
-}
-
-const COVERS = {
-  sheet: { bg: "from-[#0f7a48] to-[#5bd69a]", icon: "target" },
-  document: { bg: "from-[#0a3d8f] to-[#5ea1ff]", icon: "file" },
-  slides: { bg: "from-[#c4430f] to-[#ffb16b]", icon: "video" },
-  certificate: { bg: "from-[#0a2a6b] to-[#3b82f6]", icon: "award" },
-  calendar: { bg: "from-[#1746b0] to-[#7cc4ff]", icon: "calendar" },
-  delivery: { bg: "from-[#0b5f7a] to-[#58c7de]", icon: "truck" },
-} as const;
-
-/** Ảnh bìa bài viết. */
-export function NewsCover({ cover, className = "" }: { cover: keyof typeof COVERS; className?: string }) {
-  const { bg, icon } = COVERS[cover];
-  return (
-    <div aria-hidden="true" className={`relative overflow-hidden bg-linear-to-br text-white ${bg} ${className}`}>
-      <div className="absolute -right-[12%] -top-[35%] aspect-square w-[70%] rounded-full bg-white/12" />
-      <div className="absolute -bottom-[55%] -left-[15%] aspect-square w-[75%] rounded-full bg-white/10" />
-      <div className="absolute inset-y-[16%] right-[8%] flex aspect-square items-center justify-center rounded-[24%] bg-white/18 shadow-[inset_0_1px_0_rgb(255_255_255/0.5)]">
-        <Icon name={icon} className="size-[52%]" />
       </div>
     </div>
   );

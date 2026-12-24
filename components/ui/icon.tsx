@@ -19,6 +19,7 @@ const PATHS = {
   warn: "M12 4l9 16H3l9-16zM12 10v4.5M12 17.2v.2",
   lock: "M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 017 0v3",
   plus: "M12 5v14M5 12h14",
+  minus: "M6 12h12",
   trash: "M5 7h14M9.5 7V4.5h5V7M7 7l1 13h8l1-13",
   file: "M7 3.5h7l4 4V20a.5.5 0 01-.5.5h-10A.5.5 0 017 20V3.5zM14 3.5V8h4M10 12.5h5M10 16h5",
   play: "M8 5.5v13l10.5-6.5L8 5.5z",

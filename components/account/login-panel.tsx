@@ -21,7 +21,7 @@ export function LoginPanel({ onDone }: { onDone: () => void }) {
   return (
     <div className="grid gap-5 text-center">
       <p className="text-muted">{nw("Một tài khoản dùng cho đăng ký học, đăng ký thi và phần mềm luyện thi của Trung tâm.")}</p>
-      <button type="button" onClick={() => { signInDemo(); onDone(); }} className="flex min-h-14 items-center justify-center gap-3 rounded-full border-2 border-line bg-white px-4 font-semibold transition hover:border-bright hover:bg-ice">
+      <button type="button" onClick={() => { signInDemo(); onDone(); }} className="flex min-h-14 items-center justify-center gap-3 rounded-xl border border-field bg-white px-4 font-semibold transition-colors hover:border-bright hover:bg-ice">
         <GoogleMark />
         <span className="whitespace-nowrap text-[clamp(0.875rem,4vw,1.063rem)]">Đăng nhập với tài khoản Google</span>
       </button>

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function MosPage() {
   return (
     <>
-      <section aria-label="Giới thiệu lớp học MOS" className="flex items-center bg-[linear-gradient(180deg,var(--brand-mist),var(--ice)_55%,#fff)] pb-14 pt-28 lg:min-h-svh lg:pb-16 lg:pt-32">
+      <section aria-label="Giới thiệu lớp học MOS" className="flex items-center bg-ice pb-14 pt-28 lg:min-h-svh lg:pb-16 lg:pt-32">
         <MosBanner heading="h1" title="Lớp ôn MOS miễn phí," accent="học cùng giáo viên" text="Học trực tuyến buổi tối, có record để xem lại và phần mềm chỉ rõ từng thao tác cần luyện thêm." />
       </section>
       <Points />

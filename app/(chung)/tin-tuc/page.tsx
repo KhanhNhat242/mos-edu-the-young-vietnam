@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { NewsList } from "@/components/news/news-list";
-import { NewsCover } from "@/components/ui/art";
 import { EmptyState, PageTitle } from "@/components/ui/bits";
+import { NewsCover } from "@/components/ui/scene";
 import { getNews } from "@/lib/catalog";
 import { formatDate, nw } from "@/lib/format";
 
@@ -22,11 +22,11 @@ export default function NewsPage() {
             <ul className="mb-8 grid gap-4 md:grid-cols-2 lg:mb-12 lg:grid-cols-3 lg:gap-6">
               {posts.slice(0, 3).map((post) => (
                 <li key={post.slug} className="md:first:col-span-2 lg:first:col-span-1">
-                  <Link href={`/tin-tuc/${post.slug}`} className="group relative flex min-h-80 flex-col justify-end overflow-hidden rounded-[1.500rem] text-white shadow-soft lg:min-h-[27rem]">
-                    <NewsCover cover={post.cover} className="absolute! inset-0 transition-transform duration-700 group-hover:scale-105" />
-                    <span className="relative bg-[linear-gradient(transparent,rgb(6_26_74/0.88)_45%)] p-6 pt-24 lg:p-7 lg:pt-28">
-                      <span className="text-sm">{post.topic}, {formatDate(post.date)}</span>
-                      <span className="mt-1.5 block text-[clamp(1.375rem,1.900vw,1.750rem)] text-balance font-bold leading-snug">{post.title}</span>
+                  <Link href={`/tin-tuc/${post.slug}`} className="group relative flex min-h-80 flex-col justify-end overflow-hidden rounded-xl text-white lg:min-h-[27rem]">
+                    <NewsCover cover={post.cover} raised className="absolute! inset-0" />
+                    <span className="relative flex min-h-[11.500rem] flex-col justify-end bg-deep p-6 lg:min-h-[14.500rem] lg:p-7">
+                      <span className="text-sm"><strong className="font-semibold">{post.topic}</strong>, <span className="tabular-nums">{formatDate(post.date)}</span></span>
+                      <span className="mt-1.5 block text-[clamp(1.375rem,1.900vw,1.750rem)] text-balance font-bold leading-snug underline-offset-4 group-hover:underline">{post.title}</span>
                       <span className="mt-2 block text-[0.9375rem] text-white/90">{nw(post.excerpt)}</span>
                     </span>
                   </Link>

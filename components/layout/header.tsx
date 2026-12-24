@@ -9,8 +9,8 @@ import { programs, site } from "@/lib/site";
 
 type MenuKey = "programs" | "faq" | null;
 
-const LINK = "inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[0.9375rem] font-medium text-ink transition-colors hover:bg-ice hover:text-bright";
-const PILL = "rounded-full bg-white shadow-[0_0.5rem_1.75rem_-0.75rem_rgb(6_26_74/0.35)]";
+const LINK = "inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-lg px-4 text-[0.9375rem] font-medium text-ink transition-colors hover:bg-ice hover:text-bright";
+const PILL = "rounded-2xl border border-line bg-white";
 
 const MOS_LINKS = [
   { href: "/dao-tao-mos", label: "MOS" },
@@ -32,7 +32,7 @@ function ProgramList({ hash, onPick }: { hash: string; onPick: () => void }) {
           ) : (
             <span className="flex min-h-11 items-center justify-between gap-6 rounded-xl px-4 text-muted">
               {program.name}
-              <span className="rounded-full bg-ice px-2.5 py-0.5 text-xs font-medium">coming soon</span>
+              <span className="text-xs">coming soon</span>
             </span>
           )}
         </li>
@@ -64,7 +64,7 @@ export function Header({ variant }: { variant: "main" | "mos" }) {
       </button>
       {menu === key && (
         <div className="absolute left-0 top-full w-60 pt-3">
-          <div className="rounded-[1.25rem] border border-line bg-white p-2 shadow-float">
+          <div className="rounded-2xl border border-line bg-white p-2 shadow-float">
             <ProgramList hash={hash} onPick={closeAll} />
           </div>
         </div>
@@ -77,7 +77,7 @@ export function Header({ variant }: { variant: "main" | "mos" }) {
       <div className="shell">
         <div className="flex items-center justify-between gap-3 *:pointer-events-auto">
           <div className={`flex items-center py-1.5 pl-2.5 pr-5 lg:pr-2.5 ${PILL}`}>
-            <Link href="/" onClick={closeAll} className="flex min-h-11 items-center gap-2.5 whitespace-nowrap rounded-full pr-2 font-bold text-brand">
+            <Link href="/" onClick={closeAll} className="flex min-h-11 items-center gap-2.5 whitespace-nowrap rounded-lg pr-2 font-bold text-brand">
               <Image src={site.logo} alt="" width={36} height={36} className="size-9" priority />
               {site.name}
             </Link>
@@ -96,9 +96,9 @@ export function Header({ variant }: { variant: "main" | "mos" }) {
             </nav>
           )}
 
-          <Link href={account.href} className="hidden min-h-14 max-w-60 items-center gap-2.5 rounded-full bg-bright pl-6 pr-2 font-semibold text-white shadow-[0_0.5rem_1.75rem_-0.75rem_rgb(6_26_74/0.5)] transition-colors hover:bg-brand lg:inline-flex">
+          <Link href={account.href} className="hidden min-h-14 max-w-60 items-center gap-2.5 rounded-2xl border border-white/30 bg-bright px-5 font-semibold text-white transition-colors hover:bg-brand lg:inline-flex">
+            <Icon name="user" />
             <span className="truncate">{account.label}</span>
-            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-bright"><Icon name="user" /></span>
           </Link>
 
           <button type="button" aria-expanded={mobileOpen} aria-label={mobileOpen ? "Đóng menu" : "Mở menu"} onClick={() => setMobileOpen((open) => !open)} className={`grid size-14 place-items-center text-ink lg:hidden ${PILL}`}>
@@ -107,7 +107,7 @@ export function Header({ variant }: { variant: "main" | "mos" }) {
         </div>
 
         {mobileOpen && (
-          <nav aria-label="Menu di động" className="pointer-events-auto mt-3 max-h-[calc(100svh-6.5rem)] overflow-y-auto rounded-[1.5rem] border border-line bg-white p-3 shadow-float lg:hidden">
+          <nav aria-label="Menu di động" className="pointer-events-auto mt-3 max-h-[calc(100svh-6.5rem)] overflow-y-auto rounded-2xl border border-line bg-white p-3 shadow-float lg:hidden">
             {variant === "mos" ? (
               MOS_LINKS.map((link) => <Link key={link.href} href={link.href} onClick={closeAll} className="flex min-h-12 items-center rounded-xl px-4 font-semibold hover:bg-ice">{link.label}</Link>)
             ) : (
@@ -119,7 +119,7 @@ export function Header({ variant }: { variant: "main" | "mos" }) {
                 <ProgramList hash="#cau-hoi" onPick={closeAll} />
               </>
             )}
-            <Link href={account.href} onClick={closeAll} className="mt-2 flex min-h-12 items-center justify-center gap-2 rounded-full bg-bright font-semibold text-white">
+            <Link href={account.href} onClick={closeAll} className="mt-2 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-bright font-semibold text-white">
               <Icon name="user" />
               {account.label}
             </Link>

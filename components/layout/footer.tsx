@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { useId } from "react";
 import { nw } from "@/lib/format";
 import { site } from "@/lib/site";
 
@@ -13,9 +12,8 @@ const SOCIALS = [
 ];
 
 export function Footer() {
-  const gradient = useId();
   return (
-    <footer className="rounded-t-[1.75rem] bg-footer text-white lg:rounded-t-[2.5rem]">
+    <footer className="on-dark bg-footer text-white">
       <div className="shell pt-12 lg:pt-16">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
           <div className="col-span-full lg:col-span-1">
@@ -67,13 +65,7 @@ export function Footer() {
       {/* Hình lớn kết trang (H13): tên trung tâm chạy hết bề ngang */}
       <div className="shell pb-8 pt-10 lg:pb-12">
         <svg viewBox="0 0 1000 150" className="block w-full" role="img" aria-label={site.name}>
-          <defs>
-            <linearGradient id={gradient} x1="0" y1="0" x2="1" y2="0">
-              <stop stopColor="#5ea1ff" />
-              <stop offset="1" stopColor="#dbe9ff" />
-            </linearGradient>
-          </defs>
-          <text x="0" y="118" textLength="1000" lengthAdjust="spacingAndGlyphs" fontSize="118" fontWeight="700" fill={`url(#${gradient})`}>{site.name}</text>
+          <text x="0" y="118" textLength="1000" lengthAdjust="spacingAndGlyphs" fontSize="118" fontWeight="700" fill="var(--brand-sky)">{site.name}</text>
         </svg>
       </div>
     </footer>
